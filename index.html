@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mewgenics Item Set Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-layer"></div>
+    <div class="app-wrap">
+
+        <header>
+            <h1>🐱 Mewgenics Set Tracker</h1>
+            <p class="subtitle">Select the items you own to see which sets you have — and which are within reach</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search items or sets…" autocomplete="off" />
+                <button id="clearSearch" title="Clear search">✕</button>
+            </div>
+            <div class="control-btns">
+                <div class="filter-group">
+                    <button id="btnFilterAll" class="active">All</button>
+                    <button id="btnFilterSelected">Selected</button>
+                    <button id="btnFilterHide">Hide All</button>
+                </div>
+                <div class="sort-group">
+                    <select id="sortSelector">
+                        <option value="alpha">Sort: A-Z</option>
+                        <option value="type">Sort: Type</option>
+                    </select>
+                </div>
+                <span class="divider">|</span>
+                <button id="btnSelectFiltered">Select Filtered</button>
+                <button id="btnClearFiltered">Clear Filtered</button>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="selectedCount">0 items selected</span>
+            <span class="divider">·</span>
+            <span id="completedSets">0 sets complete</span>
+            <span class="divider">·</span>
+            <span id="nearSets">0 sets near completion</span>
+        </div>
+
+        <!-- Item picker -->
+        <section class="items-panel">
+            <h2>Your Items</h2>
+            <div id="itemsGrid" class="items-grid"></div>
+        </section>
+
+        <!-- Sets summary panel -->
+        <section class="sets-panel" id="setsPanel">
+            <div class="sets-section-header" id="setsSectionToggle">
+                <h2>Set Progress</h2>
+                <span class="sets-toggle-icon" id="setsToggleIcon">▶ Show</span>
+            </div>
+            <div id="setsBody" class="sets-body" hidden>
+                <div id="setsSummary" class="sets-grid"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
